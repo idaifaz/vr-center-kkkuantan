@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VR Center KK Kuantan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky top nav, one narrow content column, numbered sections 01-04 matching the POLYCC reporting guide */
+:root{
+  --bg:#f4f7fb; --surface:#ffffff; --ink:#10233f; --muted:#5a6b84;
+  --navy:#12305c; --accent:#e8590c; --line:#d6dfec; --soft:#e7effa; --warn:#fff3e6;
+  --display:'Sora',system-ui,sans-serif; --body:'Public Sans',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c1626; --surface:#13233b; --ink:#e8eef8; --muted:#9db0cb; --navy:#8fb6f0; --accent:#ff8a4c; --line:#26395a; --soft:#182c4a; --warn:#2b2218; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1626; --surface:#13233b; --ink:#e8eef8; --muted:#9db0cb; --navy:#8fb6f0; --accent:#ff8a4c; --line:#26395a; --soft:#182c4a; --warn:#2b2218; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{font:700 15px var(--display);letter-spacing:.02em}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:14px;font-weight:500;padding:6px 10px;border-radius:6px;color:var(--muted)}
+nav a:hover{background:var(--soft);color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:48px 0 32px;display:grid;gap:12px}
+.hero small{font-weight:600;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+h1{font:700 clamp(30px,5vw,48px)/1.1 var(--display);margin:0;text-wrap:balance;color:var(--navy)}
+.hero p{max-width:60ch;color:var(--muted);margin:0}
+section{margin-top:40px;scroll-margin-top:80px}
+.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.sh .n{font:700 14px var(--display);color:#fff;background:var(--navy);border-radius:6px;padding:3px 9px}
+:root[data-theme="dark"] .sh .n{color:#0c1626}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sh .n{color:#0c1626}}
+h2{font:700 22px/1.2 var(--display);margin:0;text-wrap:balance}
+h3{font:600 16px var(--display);margin:0 0 6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.fact dt{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.fact dd{margin:4px 0 0;font-weight:600}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.k1{border-top:4px solid #3b82c4}.k2{border-top:4px solid var(--accent)}
+.card ul{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+.tag{font:600 12px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-top:12px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.w{white-space:normal}
+th{background:var(--soft);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.note{margin-top:12px;font-size:14px;color:var(--muted)}
+.chan{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.photos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:8px}
+.photos img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.photos figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.photos figure{margin:0}
+.photos.wide{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.photos.wide img{aspect-ratio:4/3}
+.photos video{width:100%;aspect-ratio:3/4;object-fit:cover;background:#000;border-radius:10px;border:1px solid var(--line);display:block}
+.sop{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.sop .card ul{padding-left:18px}
+.sop .card li{margin-top:6px}
+.chan a{color:var(--accent);font-weight:500;overflow-wrap:anywhere}
+.chan .links li{display:flex;align-items:center;gap:12px}
+.chan .links a{display:grid;line-height:1.3}
+.chan .links small{font-weight:400;color:var(--muted);font-size:13px}
+.ic{flex:none;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:#fff}
+.ic svg{width:20px;height:20px}
+.ic.fb{background:#1877f2}
+.ic.ig{background:linear-gradient(45deg,#f09433,#dc2743 55%,#bc1888)}
+.ic.tt{background:#111}
+.ic.web{background:var(--navy)}
+:root[data-theme="dark"] .ic.web{color:#0c1626}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ic.web{color:#0c1626}}
+.chan .links{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand">KK KUANTAN <span>/ VR Center</span></div>
+    <nav aria-label="Navigasi">
+      <a href="#maklumat">Maklumat asas</a>
+      <a href="#aktiviti">Penggunaan &amp; aktiviti</a>
+      <a href="#tatacara">Tatacara</a>
+      <a href="#platform">Perkongsian</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <small>Ruang Pembelajaran Termaju POLYCC · Laporan 2026</small>
+    <h1>VR Center, Kolej Komuniti Kuantan</h1>
+    <p>Ruang pembelajaran imersif untuk kelas PdP berasaskan VR dan aktiviti komuniti. Laman ini mengumpulkan maklumat ruang, jadual penggunaan, rekod aktiviti dan tatacara pengurusan dalam satu tempat.</p>
+  </div>
+
+  <div class="photos">
+    <figure><img src="vr-centre-1.jpg" alt="Kerusi pelajar berwarna hijau, oren, biru dan kuning disusun berbaris di hadapan logo VR Centre"><figcaption>Ruang pembelajaran dengan kerusi beroda berdesk</figcaption></figure>
+    <figure><img src="vr-centre-2.jpg" alt="Pandangan penuh VR Centre dengan sudut studio green screen, meja kerja dan barisan kerusi pelajar"><figcaption>Sudut studio green screen dan meja kerja</figcaption></figure>
+  </div>
+
+  <section id="maklumat">
+    <div class="sh"><span class="n">01</span><h2>Maklumat asas</h2></div>
+    <dl class="grid" style="margin:0">
+      <div class="fact"><dt>Nama institusi</dt><dd>Kolej Komuniti Kuantan</dd></div>
+      <div class="fact"><dt>Nama dan jenis ruang</dt><dd>VR Center, ruang pembelajaran dengan sudut studio green screen</dd></div>
+      <div class="fact"><dt>Lokasi (blok / bilik)</dt><dd>Blok A, Aras 2</dd></div>
+      <div class="fact"><dt>Tempoh laporan</dt><dd>2026</dd></div>
+      <div class="fact"><dt>Kapasiti (bilangan pelajar)</dt><dd>25 pelajar</dd></div>
+      <div class="fact"><dt>Tahun mula beroperasi</dt><dd>2025</dd></div>
+    </dl>
+  </section>
+
+  <section id="aktiviti">
+    <div class="sh"><span class="n">02</span><h2>Kaedah penggunaan dan rekod aktiviti</h2></div>
+    <div class="two">
+      <div class="card k1">
+        <span class="tag">Kaedah 1</span>
+        <h3>Kelas PdP berjadual</h3>
+        <ul>
+          <li>Jadual waktu sepanjang tempoh pelaporan dilampirkan.</li>
+          <li>Rujukan atau pautan jadual waktu disertakan.</li>
+        </ul>
+      </div>
+      <div class="card k2">
+        <span class="tag">Kaedah 2</span>
+        <h3>Penggunaan secara berkala</h3>
+        <ul>
+          <li>Setiap aktiviti disenaraikan dengan tarikh, nama aktiviti, bilangan peserta dan ringkasan aktiviti.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Jika kedua-dua kaedah digunakan, lampirkan jadual waktu dan senaraikan aktiviti tambahan di luar jadual.</p>
+
+    <h3 style="margin-top:28px">Jadual waktu PdP</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Hari</th><th>Masa</th><th>Kod kursus</th><th>Kursus</th><th>Kumpulan</th><th>Pensyarah</th></tr></thead>
+        <tbody>
+          <tr><td>Isnin</td><td>8.00 – 10.00 pagi</td><td>SBS10022</td><td>Sains</td><td>STE 1</td><td>NAI</td></tr>
+          <tr><td>Selasa</td><td>8.00 – 11.00 pagi</td><td>SBM10022</td><td>Matematik</td><td>SMN 2B</td><td>IFZ</td></tr>
+          <tr><td>Rabu</td><td>10.00 pagi – 1.00 tgh.</td><td>SBM10022</td><td>Matematik</td><td>STS 1</td><td>IFZ</td></tr>
+          <tr><td>Khamis</td><td>10.00 pagi – 1.00 tgh.</td><td>SBM10022</td><td>Matematik</td><td>SMN 2A</td><td>IFZ</td></tr>
+          <tr><td>Jumaat</td><td>8.00 – 10.00 pagi</td><td>MPU12062</td><td>Bahasa Kebangsaan A</td><td>SOP 2, SMN 2A, SMN 2B, STS 1</td><td>NIN</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Jadual waktu bilik VR Centre, Sesi II 2026/2027, berkuat kuasa 30 November 2026. Disediakan oleh Ketua Penyelaras Jadual Waktu dan disahkan oleh Timbalan Pengarah Akademik, 26 November 2026.</p>
+
+    <h3 style="margin-top:28px">Rekod aktiviti 2026</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Tarikh</th><th>Nama aktiviti</th><th>Bilangan peserta</th><th>Ringkasan aktiviti</th></tr></thead>
+        <tbody>
+          <tr><td>15 Jun 2026</td><td class="w">Video Promosi Aktiviti Coffee Lab</td><td>25 orang (SOP 2)</td><td class="w">Sesi penggambaran dan penerbitan video promosi bagi aktiviti Coffee Lab menggunakan fasiliti studio rakaman: kamera video, pencahayaan softbox, latar green screen dan paparan langsung.</td></tr>
+          <tr><td>12 Sep 2026</td><td class="w">Ideas Pitching, Karnival Pendidikan Pengkomersialan PolyCC (EduComm’26) Peringkat Kebangsaan 2026</td><td>30 orang</td><td class="w">Sesi pembentangan idea kreatif dan inovatif yang berpotensi dikembangkan dan dikomersialkan. Program dianjurkan oleh Kolej Komuniti Kuantan bersama Pusat Penyelidikan dan Inovasi (PPI), Jabatan Pendidikan Politeknik dan Kolej Komuniti.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:28px">Dokumentasi aktiviti</h3>
+    <div class="photos">
+      <figure><img src="coffee-lab-1.jpg" loading="lazy" alt="Pensyarah dan pelajar di studio VR Center semasa penggambaran video Coffee Lab"><figcaption><strong>Persediaan studio dan kawalan penyiaran.</strong> Latar green screen, pencahayaan softbox dan kamera video.</figcaption></figure>
+      <figure><img src="coffee-lab-2.jpg" loading="lazy" alt="Pelajar SOP 2 mengikuti sesi rakaman secara langsung di VR Center"><figcaption><strong>Penglibatan peserta (SOP 2).</strong> Seramai 25 orang pelajar mengikuti proses rakaman secara langsung.</figcaption></figure>
+      <figure><video controls playsinline preload="metadata" src="coffee-lab.mp4" aria-label="Klip sorotan sesi penerbitan video promosi Coffee Lab"></video><figcaption><strong>Video sorotan aktiviti.</strong> Klip rakaman sesi penerbitan video promosi Coffee Lab.</figcaption></figure>
+    </div>
+
+    <h3 style="margin-top:28px">Ideas Pitching, EduComm’26 (12 Sep 2026)</h3>
+    <p class="note" style="margin:0 0 4px">Suasana sesi Ideas Pitching yang berlangsung di VR Center.</p>
+    <div class="photos wide">
+      <figure><img src="educomm-1.jpg" loading="lazy" alt="Pembentang menerangkan slaid di skrin projektor di hadapan panel dan peserta di VR Center"></figure>
+      <figure><img src="educomm-3.jpg" loading="lazy" alt="Pembentang berdiri di hadapan panel penilai yang duduk di meja berkain ungu"></figure>
+      <figure><img src="educomm-5.jpg" loading="lazy" alt="Panel penilai memerhati pembentangan di hadapan logo VR Centre"></figure>
+      <figure><img src="educomm-6.jpg" loading="lazy" alt="Pembentangan slaid latar belakang projek di skrin, peserta dan panel mendengar"></figure>
+      <figure><img src="educomm-7.jpg" loading="lazy" alt="Pembentang menerangkan idea kepada panel penilai"></figure>
+      <figure><img src="educomm-4.jpg" loading="lazy" alt="Peserta menunggu giliran di bawah logo VR Centre"></figure>
+    </div>
+  </section>
+
+  <section id="tatacara">
+    <div class="sh"><span class="n">03</span><h2>Tatacara penggunaan dan penyelenggaraan</h2></div>
+    <div class="sop">
+      <div class="card">
+        <h3>SOP penggunaan ruang</h3>
+        <ul>
+          <li>Tempahan ruang dibuat sekurang-kurangnya 3 hari bekerja sebelum sesi.</li>
+          <li>Sanitasi pelapik muka VR headset menggunakan tisu tanpa alkohol selepas guna.</li>
+          <li>Dilarang membawa makanan, minuman atau objek tajam ke dalam ruang.</li>
+          <li>Lengkapkan rekod penggunaan selepas setiap sesi tamat.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Tatacara penyelenggaraan berkala</h3>
+        <ul>
+          <li><strong>Harian:</strong> pembersihan kanta mikrofiber dan semakan bateri controller.</li>
+          <li><strong>Bulanan:</strong> kemas kini firmware VR, pemacu PC dan kalibrasi Guardian boundary.</li>
+          <li><strong>6 bulan:</strong> pemeriksaan aset alih (KEW.PA-7) dan aduan kerosakan (KEW.PA-10).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Pegawai dan unit bertanggungjawab</h3>
+        <ul>
+          <li><strong>Penyelaras ruang:</strong> Pegawai Pembelajaran Digital, Kolej Komuniti Kuantan.</li>
+          <li><strong>Penyelenggaraan aset:</strong> Unit Pembangunan dan Penyelenggaraan / Unit Pengurusan Aset.</li>
+          <li><strong>No. rujukan SOP:</strong> KKKUA/UPD/SOP-VR/2026.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="platform">
+    <div class="sh"><span class="n">04</span><h2>Platform penyebarluasan aktiviti</h2></div>
+    <p class="note" style="margin:0 0 12px">Saluran yang digunakan untuk berkongsi aktiviti VR Center.</p>
+    <div class="chan">
+      <div class="card"><h3>Portal institusi</h3><ul class="links"><li><span class="ic web" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span><a href="https://kkkuantan.mypolycc.edu.my/" target="_blank" rel="noopener">Portal rasmi<small>kkkuantan.mypolycc.edu.my</small></a></li></ul></div>
+      <div class="card"><h3>Media sosial rasmi</h3><ul class="links"><li><span class="ic fb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V13h2.7v8z"/></svg></span><a href="https://www.facebook.com/KolejKomunitiKuantanKPT" target="_blank" rel="noopener">Facebook<small>KolejKomunitiKuantanKPT</small></a></li><li><span class="ic ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6" fill="currentColor"/></svg></span><a href="https://www.instagram.com/kolejkomunitikuantan" target="_blank" rel="noopener">Instagram<small>@kolejkomunitikuantan</small></a></li><li><span class="ic tt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.4 1.8 4 4 4.2v3c-1.5 0-2.9-.4-4-1.2v6.1a5.3 5.3 0 1 1-5.3-5.3c.3 0 .6 0 .9.1v3.1a2.3 2.3 0 1 0 1.4 2.1V3z"/></svg></span><a href="https://www.tiktok.com/@kolejkomunitikuantan" target="_blank" rel="noopener">TikTok<small>@kolejkomunitikuantan</small></a></li></ul></div>
+    </div>
+  </section>
+</main>
+<footer>Kolej Komuniti Kuantan · Panduan Pelaporan Ruang Pembelajaran Termaju POLYCC · 2026</footer>
+</body>
+</html>
